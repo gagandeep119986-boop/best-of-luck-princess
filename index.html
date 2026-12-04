@@ -1,0 +1,592 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best of Luck, Princess ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Quicksand', sans-serif;
+  color: #fff4ff;
+  background:
+    radial-gradient(ellipse at 20% 20%, #78449c 0%, transparent 40%),
+    radial-gradient(ellipse at 80% 70%, #46276f 0%, transparent 45%),
+    linear-gradient(145deg, #170e30, #301447, #170e30);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "✦   ·      ✧       ·   ✦       ·      ✧";
+  position: fixed;
+  inset: 0;
+  font-size: 27px;
+  line-height: 100px;
+  letter-spacing: 28px;
+  color: #ffd8ff;
+  opacity: .22;
+  pointer-events: none;
+  animation: stars 15s linear infinite;
+  z-index: 0;
+}
+
+@keyframes stars {
+  from { transform: translateY(0); }
+  to { transform: translateY(-100px); }
+}
+
+.screen {
+  display: none;
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 35px 18px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-direction: column;
+  animation: appear 1s ease;
+}
+
+.screen.active {
+  display: flex;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(48px, 10vw, 78px);
+  color: #ffd5fa;
+  text-shadow: 0 0 25px #f58bea;
+  margin-bottom: 15px;
+}
+
+h2 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(34px, 7vw, 49px);
+  color: #ffdbfa;
+  margin-bottom: 20px;
+}
+
+p {
+  line-height: 1.8;
+}
+
+.unicorn {
+  font-size: clamp(95px, 22vw, 160px);
+  filter: drop-shadow(0 0 25px #e9a5ff);
+  animation: float 3s ease-in-out infinite;
+  margin: 5px 0 20px;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-15px) rotate(3deg); }
+}
+
+.subtitle {
+  font-size: 17px;
+  color: #f7d9ff;
+  margin-bottom: 25px;
+}
+
+.magic-button {
+  border: 1px solid #ffd6ff;
+  border-radius: 50px;
+  padding: 16px 28px;
+  background: linear-gradient(135deg, #f8b6e9, #bd81ed);
+  color: #38164d;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: 'Quicksand', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 0 25px #e68bfa80;
+  transition: .3s;
+  max-width: 90%;
+}
+
+.magic-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 35px #f8b6e9;
+}
+
+.small-note {
+  color: #e8c9f2;
+  font-size: 13px;
+  margin-top: 20px;
+}
+
+.glass {
+  width: min(570px, 94vw);
+  padding: 30px 22px;
+  border: 1px solid #e9b6f66b;
+  border-radius: 25px;
+  background: #ffffff0e;
+  box-shadow: 0 0 45px #c47de52a;
+  backdrop-filter: blur(10px);
+}
+
+.breath-circle {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  border: 3px solid #ffd4fc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  margin: 35px auto;
+  background: radial-gradient(circle, #d78eea55, #a15ad022);
+  box-shadow: 0 0 35px #e8a5ff80;
+  transition: transform 1s ease, box-shadow 1s ease;
+}
+
+.breath-circle.inhale {
+  transform: scale(1.25);
+}
+
+.breath-circle.hold {
+  transform: scale(1.25);
+  box-shadow: 0 0 55px #f9c9ff;
+}
+
+.breath-circle.exhale {
+  transform: scale(.85);
+}
+
+#phase {
+  font-family: 'Dancing Script', cursive;
+  font-size: 34px;
+}
+
+#count {
+  font-size: 34px;
+  font-weight: 700;
+  margin-top: 5px;
+}
+
+.round-label {
+  color: #f4d7ff;
+  margin-bottom: 20px;
+}
+
+.letter-card {
+  width: min(650px, 94vw);
+  padding: 30px 23px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #fff0f6, #f9d9ed);
+  color: #583653;
+  box-shadow: 0 0 45px #f7a9ed4d;
+  text-align: left;
+  margin: 20px auto;
+}
+
+.letter-heading {
+  text-align: center;
+  font-family: 'Dancing Script', cursive;
+  font-size: 38px;
+  color: #a04c91;
+  margin-bottom: 22px;
+}
+
+.letter-part {
+  display: none;
+  font-size: 16px;
+  line-height: 2;
+  margin-bottom: 17px;
+  white-space: pre-line;
+  animation: letterAppear 1.5s ease;
+}
+
+.letter-part.visible {
+  display: block;
+}
+
+@keyframes letterAppear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.letter-controls {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.heart {
+  color: #ed76b7;
+  font-size: 26px;
+  text-align: center;
+  margin-top: 18px;
+}
+
+#letterStatus {
+  color: #f9d5fa;
+  font-size: 13px;
+  margin-top: 15px;
+  text-align: center;
+}
+
+@media(max-width: 480px) {
+  .glass { padding: 25px 15px; }
+  .breath-circle { width: 165px; height: 165px; }
+  .letter-card { padding: 23px 17px; }
+  .letter-part { font-size: 15px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1: WELCOME -->
+
+<section class="screen active" id="welcome">
+
+  <div class="unicorn">🦄</div>
+
+  <h1>Best of Luck,<br>Princess!</h1>
+
+  <p class="subtitle">
+    A little magical place made only for you, Simran ♡
+  </p>
+
+  <button class="magic-button" onclick="showScreen('unlock')">
+    ✨ Enter Your Little Fairytale ✨
+  </button>
+
+  <p class="small-note">A special little surprise from someone who loves you ♡</p>
+
+</section>
+
+
+<!-- SCREEN 2: FIRST BUTTON -->
+
+<section class="screen" id="unlock">
+
+  <div class="unicorn">👑</div>
+
+  <div class="glass">
+    <h2>Wait a little, princess...</h2>
+
+    <p style="margin-bottom:25px;">
+      There's a special button waiting for a very special girl.
+    </p>
+
+    <button class="magic-button" onclick="showScreen('breathing')">
+      🔒 This button can only be touched by a hardworking girl ♡
+    </button>
+
+    <p class="small-note">And I know exactly who that girl is. ♡</p>
+  </div>
+
+</section>
+
+
+<!-- SCREEN 3: BREATHING EXERCISE -->
+
+<section class="screen" id="breathing">
+
+  <div class="glass">
+
+    <h2>Take a deep breath, my love ♡</h2>
+
+    <p>Let's take a little moment together.</p>
+
+    <p class="small-note">
+      Two gentle rounds of 4–7–8 breathing.
+    </p>
+
+    <div class="breath-circle" id="breathCircle">
+      <span id="phase">Ready?</span>
+      <span id="count">♡</span>
+    </div>
+
+    <p class="round-label" id="roundLabel">
+      Whenever you're ready, princess.
+    </p>
+
+    <button class="magic-button" id="startBreathing" onclick="startBreathing()">
+      Start breathing ♡
+    </button>
+
+    <button class="magic-button" id="skipBreathing"
+      onclick="finishBreathing()"
+      style="display:none; margin-top:12px; background:#ffffff22; color:white;">
+      Skip exercise
+    </button>
+
+    <p class="small-note">
+      Breathe gently. If holding your breath feels uncomfortable, breathe normally instead.
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- SCREEN 4: SECOND UNLOCK -->
+
+<section class="screen" id="secondUnlock">
+
+  <div class="unicorn">🦄</div>
+
+  <div class="glass">
+
+    <h2>Look at you, princess...</h2>
+
+    <p style="margin-bottom:25px;">
+      A little calmer, a little more relaxed, and still the hardworking girl I am so proud of.
+    </p>
+
+    <button class="magic-button" onclick="openLetter()">
+      ✨ Now a calm, hardworking woman can open this ♡
+    </button>
+
+    <p class="small-note">
+      There's someone who has something to tell you...
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- SCREEN 5: THE LETTER -->
+
+<section class="screen" id="letterScreen">
+
+  <div style="font-size:55px; margin-bottom:5px;">💌</div>
+
+  <h2>A little letter for my princess</h2>
+
+  <p class="subtitle">Read it slowly, my bache ♡</p>
+
+  <div class="letter-card">
+
+    <div class="letter-heading">For my Simran ♡</div>
+
+    <div class="letter-part" id="part1">
+Simran meraaa bachaaaa, meraaaaa baby, merii jaaaaaaan, meraaaa betuuu, merii bachiii...
+    </div>
+
+    <div class="letter-part" id="part2">
+Ne puri mehnat kii hai for paper. Now merii bachi jaaab andar jayegi paper dene, her paper will go the best and she'll be very proud of herself, okayy merii jaaaaan?
+    </div>
+
+    <div class="letter-part" id="part3">
+Apne puri raaat padhai kii hai merii bachii neeee, merii jaaaaan neeee. And I'm ALWAYS, and always will be proud of you, my daughter.
+    </div>
+
+    <div class="letter-part" id="part4">
+Chaliye ab ache seee go inside and shanti see give paper.
+    </div>
+
+    <div class="letter-part" id="part5">
+Thodi siii bhi anxiety hoti hai to remember who's with you. I'm okayy. And just so yk that you'll come back and then we'll cuddle raat neee. YYYYAAYYYYY!
+    </div>
+
+    <div class="letter-part" id="part6">
+And ap meraaa face pakad kichiiii karengiiii mujheeeeee. Yyaaaaaaaayyyyyyyyy!
+    </div>
+
+    <div class="letter-part" id="part7">
+Ab jaiye ap aaram seee jaaake paper dijiye, mereee bache.
+    </div>
+
+    <div class="letter-part" id="part8">
+I'm always hereee for you, merii ladddddo. ❤️
+    </div>
+
+    <div class="heart">♡</div>
+
+    <div class="letter-controls">
+      <button class="magic-button" id="nextPart" onclick="revealNext()">
+        Read the next little part ♡
+      </button>
+
+      <p id="letterStatus">A little surprise is waiting in every line...</p>
+    </div>
+
+  </div>
+
+  <div style="font-family:'Dancing Script'; font-size:32px; color:#ffd5fa; margin-top:10px;">
+    Go shine, my princess! 🦄
+  </div>
+
+</section>
+
+
+<script>
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(screen => {
+    screen.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+
+// BREATHING EXERCISE
+
+let breathingTimer = null;
+let breathingRunning = false;
+let currentRound = 1;
+let currentStep = 0;
+
+const breathingSteps = [
+  { name: "Inhale", seconds: 4, className: "inhale" },
+  { name: "Hold", seconds: 7, className: "hold" },
+  { name: "Exhale", seconds: 8, className: "exhale" }
+];
+
+function startBreathing() {
+  if (breathingRunning) return;
+
+  breathingRunning = true;
+  currentRound = 1;
+  currentStep = 0;
+
+  document.getElementById('startBreathing').style.display = 'none';
+  document.getElementById('skipBreathing').style.display = 'inline-block';
+
+  runBreathingStep();
+}
+
+function runBreathingStep() {
+  if (!breathingRunning) return;
+
+  const step = breathingSteps[currentStep];
+  let remaining = step.seconds;
+
+  const circle = document.getElementById('breathCircle');
+
+  document.getElementById('phase').textContent = step.name;
+  document.getElementById('count').textContent = remaining;
+  document.getElementById('roundLabel').textContent =
+    `Round ${currentRound} of 2 · Take it easy, my love ♡`;
+
+  circle.className = 'breath-circle ' + step.className;
+
+  breathingTimer = setInterval(() => {
+    remaining--;
+
+    document.getElementById('count').textContent = remaining;
+
+    if (remaining <= 0) {
+      clearInterval(breathingTimer);
+
+      currentStep++;
+
+      if (currentStep >= breathingSteps.length) {
+        currentStep = 0;
+
+        if (currentRound === 1) {
+          currentRound = 2;
+        } else {
+          finishBreathing();
+          return;
+        }
+      }
+
+      runBreathingStep();
+    }
+  }, 1000);
+}
+
+function finishBreathing() {
+  breathingRunning = false;
+  clearInterval(breathingTimer);
+
+  document.getElementById('phase').textContent = 'Beautiful!';
+  document.getElementById('count').textContent = '♡';
+  document.getElementById('roundLabel').textContent =
+    "That's enough, princess. You're doing wonderfully.";
+
+  document.getElementById('breathCircle').className = 'breath-circle';
+
+  document.getElementById('skipBreathing').style.display = 'none';
+
+  setTimeout(() => {
+    showScreen('secondUnlock');
+  }, 1800);
+}
+
+
+// LETTER REVEAL
+
+let revealedParts = 0;
+let letterInterval = null;
+
+function openLetter() {
+  showScreen('letterScreen');
+
+  revealedParts = 0;
+
+  document.querySelectorAll('.letter-part').forEach(part => {
+    part.classList.remove('visible');
+  });
+
+  document.getElementById('nextPart').style.display = 'inline-block';
+  document.getElementById('nextPart').textContent = 'Read the next little part ♡';
+
+  revealNext();
+
+  clearInterval(letterInterval);
+
+  // A new part appears automatically every 12 seconds.
+  letterInterval = setInterval(() => {
+    revealNext();
+  }, 12000);
+}
+
+function revealNext() {
+  const parts = document.querySelectorAll('.letter-part');
+
+  if (revealedParts >= parts.length) {
+    clearInterval(letterInterval);
+    document.getElementById('nextPart').style.display = 'none';
+    document.getElementById('letterStatus').textContent =
+      "That's all, my bache. I am always proud of you. ❤️";
+    return;
+  }
+
+  parts[revealedParts].classList.add('visible');
+  revealedParts++;
+
+  document.getElementById('letterStatus').textContent =
+    `${revealedParts} of ${parts.length} little parts revealed ♡`;
+
+  if (revealedParts === parts.length) {
+    clearInterval(letterInterval);
+    document.getElementById('nextPart').style.display = 'none';
+    document.getElementById('letterStatus').textContent =
+      "That's all, my bache. I am always proud of you. ❤️";
+  }
+}
+
+</script>
+
+</body>
+</html>
